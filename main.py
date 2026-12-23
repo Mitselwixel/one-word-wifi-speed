@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""One Word for Your Wi-Fi Speed Right Now.
+"""Entry generator for the 'One Word for Your Wi-Fi Speed Right Now' bounty.
 
-Writes a single-word verdict on the current Wi-Fi speed, backed by a
-punchy note of seven words, to /output/entry.txt.
+Running this script produces the submission text and stores it in
+/output/entry.txt, creating that folder first when it is missing.
 """
 
-import os
+from pathlib import Path
 
-# The verdict: one word, then a seven-word note backing it up.
-ENTRY = "Telepathic. It loads pages I'm only thinking about."
+# One word for the speed, followed by the short note that sells it.
+TEXT = "Telepathic. It loads pages I'm only thinking about."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
+def write_entry() -> Path:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(TEXT + "\n", encoding="utf-8")
+    return destination
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
