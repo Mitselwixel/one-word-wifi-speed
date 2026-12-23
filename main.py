@@ -7,6 +7,7 @@ punchy note of seven words, to /output/entry.txt.
 
 import os
 
+# The verdict: one word, then a seven-word note backing it up.
 ENTRY = "Telepathic. It loads pages I'm only thinking about."
 
 
